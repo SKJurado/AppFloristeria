@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppFloristeria.VariedadesPage"
+>
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="8">
+
+            <Label Text="VARIEDADES" FontSize="24" HorizontalOptions="Center" />
+
+            <Label Text="Id" />
+            <Entry x:Name="IdEntry" IsEnabled="False" Placeholder="Se asigna automáticamente" />
+
+            <Label Text="Nombre" />
+            <Entry x:Name="NombreEntry" Placeholder="Ej.: Freedom" />
+
+            <Label Text="Color" />
+            <Entry x:Name="ColorEntry" Placeholder="Ej.: Rojo" />
+
+            <Label Text="Longitud mínima (cm)" />
+            <Entry x:Name="MinEntry" Placeholder="Ej.: 40" Keyboard="Numeric" />
+
+            <Label Text="Longitud máxima (cm)" />
+            <Entry x:Name="MaxEntry" Placeholder="Ej.: 90" Keyboard="Numeric" />
+
+            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="8" Margin="0,10,0,0">
+                <Button x:Name="cmdNuevo" Grid.Column="0" Text="Nuevo" Clicked="cmdNuevo_Clicked" />
+                <Button x:Name="cmdGuardar" Grid.Column="1" Text="Guardar" Clicked="cmdGuardar_Clicked" />
+                <Button x:Name="cmdEliminar" Grid.Column="2" Text="Eliminar" Clicked="cmdEliminar_Clicked" />
+                <Button x:Name="cmdVolver" Grid.Column="3" Text="Volver" Clicked="cmdVolver_Clicked" />
+            </Grid>
+
+            <Label Text="LISTA DE VARIEDADES (toque una para editarla)" FontAttributes="Bold" Margin="0,10,0,0" />
+
+            <CollectionView x:Name="VariedadesCollectionView"
+                            SelectionMode="Single"
+                            SelectionChanged="VariedadesCollectionView_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Label Text="{Binding Descripcion}" Padding="5,10" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

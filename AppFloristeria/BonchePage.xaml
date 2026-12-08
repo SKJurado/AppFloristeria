@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppFloristeria.BonchePage"
+>
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="8">
+
+            <Label Text="REGISTRO DE BONCHE" FontSize="24" HorizontalOptions="Center" />
+            <Label x:Name="CajaLabel" />
+
+            <Label Text="Variedad" />
+            <Picker x:Name="VariedadPicker" Title="Seleccione la variedad" />
+
+            <Label Text="Bloque" />
+            <Entry x:Name="BloqueEntry" Placeholder="Ingrese el bloque" />
+
+            <Label Text="Cosechador" />
+            <Entry x:Name="CosechadorEntry" Placeholder="Ingrese el nombre del cosechador" />
+
+            <Label Text="Longitud (cm)" />
+            <Entry x:Name="LongitudEntry" Placeholder="Ingrese la longitud" Keyboard="Numeric"
+                   TextChanged="LongitudEntry_TextChanged" />
+
+            <Label x:Name="TallosLabel" Text="Tallos: -" FontAttributes="Bold" />
+
+            <HorizontalStackLayout>
+                <CheckBox x:Name="RechazadoCheckBox" />
+                <Label Text="Rechazado" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Label Text="Causa del rechazo" />
+            <Entry x:Name="CausaEntry" Placeholder="Ej.: Botrytis, tallo torcido" />
+
+            <Button x:Name="cmdGuardar" Text="Guardar Bonche" Clicked="cmdGuardar_Clicked" />
+            <Button x:Name="cmdEliminar" Text="Eliminar Bonche" Clicked="cmdEliminar_Clicked" />
+            <Button x:Name="cmdVolver" Text="Volver a la caja" Clicked="cmdVolver_Clicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
