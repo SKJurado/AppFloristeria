@@ -11,7 +11,7 @@ public partial class ReporteRechazosPage : ContentPage
     public ReporteRechazosPage()
     {
         InitializeComponent();
-        new Cajas("floricola.db");          // asegura que existan las tablas
+        new Cajas("floricola.db");   
         new Variedades("floricola.db");
         bonches = new Bonches("floricola.db");
     }

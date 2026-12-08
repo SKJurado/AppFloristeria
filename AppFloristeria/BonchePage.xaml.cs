@@ -7,7 +7,7 @@ public partial class BonchePage : ContentPage
 {
     Bonches bonches;
     Caja caja;
-    Bonche bonche;      // null = bonche nuevo
+    Bonche bonche;  
     List<Variedad> listaVariedades;
 
     public BonchePage(Caja caja, Bonche bonche)
@@ -25,7 +25,6 @@ public partial class BonchePage : ContentPage
 
         if (bonche != null)
         {
-            // modo edicion
             VariedadPicker.SelectedItem = listaVariedades.FirstOrDefault(v => v.Id == bonche.VariedadId);
             BloqueEntry.Text = bonche.Bloque;
             CosechadorEntry.Text = bonche.Cosechador;
@@ -35,11 +34,10 @@ public partial class BonchePage : ContentPage
         }
         else
         {
-            // modo creacion
             cmdEliminar.IsEnabled = false;
         }
 
-        // Si la caja esta cerrada no se puede modificar
+
         if (caja.Estado == "Cerrada")
         {
             cmdGuardar.IsEnabled = false;
@@ -47,7 +45,7 @@ public partial class BonchePage : ContentPage
         }
     }
 
-    // Calcula los tallos mientras se escribe la longitud
+
     private void LongitudEntry_TextChanged(object sender, TextChangedEventArgs e)
     {
         if (int.TryParse(LongitudEntry.Text, out int longitud))

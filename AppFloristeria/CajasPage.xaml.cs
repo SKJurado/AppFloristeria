@@ -13,7 +13,6 @@ public partial class CajasPage : ContentPage
         cajas = new Cajas("floricola.db");
     }
 
-    // Se ejecuta cada vez que se muestra la pagina (tambien al volver)
     protected override void OnAppearing()
     {
         base.OnAppearing();

@@ -21,7 +21,7 @@ public partial class DetalleCajaPage : ContentPage
 
         if (cajaSeleccionada != null)
         {
-            // modo edicion
+
             caja = cajas.LeerPorId(cajaSeleccionada.Id);
             ClienteEntry.Text = caja.Cliente;
             TipoCajaPicker.SelectedItem = caja.TipoCaja;
@@ -29,7 +29,7 @@ public partial class DetalleCajaPage : ContentPage
         }
         else
         {
-            // modo creacion
+
             caja = null;
             TipoCajaPicker.SelectedItem = "QB";
         }

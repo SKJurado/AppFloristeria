@@ -11,7 +11,7 @@ public partial class VariedadesPage : ContentPage
     public VariedadesPage()
     {
         InitializeComponent();
-        new Cajas("floricola.db");          // asegura que existan las tablas
+        new Cajas("floricola.db"); 
         new Bonches("floricola.db");
         variedades = new Variedades("floricola.db");
         CargarLista();
@@ -39,7 +39,6 @@ public partial class VariedadesPage : ContentPage
 
         VariedadesCollectionView.SelectedItem = null;
 
-        // modo edicion
         IdEntry.Text = variedad.Id.ToString();
         NombreEntry.Text = variedad.Nombre;
         ColorEntry.Text = variedad.Color;
